@@ -1,0 +1,56 @@
+# LLM Planner settings
+llm:
+  model: "gemini-2.5-flash"
+  temperature: 0.7
+  max_output_tokens: 8192
+
+# Video generation settings
+video:
+  base_model: "Wan-AI/Wan2.1-T2V-1.3B-Diffusers"
+  controlnet_model: "TheDenk/wan2.1-t2v-1.3b-controlnet-canny-v1"
+  height: 480
+  width: 832
+  num_frames: 81
+  fps: 16
+  num_inference_steps: 50
+  guidance_scale: 5.0
+  torch_dtype: "float16"
+  device: "cuda:0"
+
+# ControlNet settings
+controlnet:
+  weight: 0.8
+  guidance_start: 0.0
+  guidance_end: 0.8
+  stride: 3
+
+# Memory optimization
+memory:
+  enable_cpu_offload: true
+  vae_dtype: "float32"
+  enable_vae_tiling: true
+
+# VChain settings
+vchain:
+  imagen_model: "imagen-4.0-generate-001"
+  imagen_aspect_ratio: "16:9"
+  max_keyframes: 6
+  # LoRA training
+  lora_rank: 16
+  lora_alpha: 16
+  lora_scale: 0.3          # Inference-time LoRA weight (trained on T=1, used at T=81)
+  lora_target: "cross_attn" # "cross_attn" = only attn2, "all" = attn1+attn2
+  learning_rate: 1.0e-4
+  train_steps: 500
+  log_every: 10
+  gradient_checkpointing: true
+  mixed_precision: "fp16"
+
+# Paths
+paths:
+  output_dir: "outputs"
+  storyboards_dir: "outputs/storyboards"
+  conditions_dir: "outputs/conditions"
+  videos_dir: "outputs/videos"
+  visual_thoughts_dir: "outputs/visual_thoughts"
+  lora_checkpoints_dir: "outputs/lora_checkpoints"

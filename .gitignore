@@ -1,0 +1,40 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+
+# Python cache / build artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+
+# IDE / OS files
+.DS_Store
+Thumbs.db
+
+# Experiment outputs (large, reproducible artifacts)
+outputs/
+*.mp4
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.safetensors
+*.pt
+*.ckpt
+*.bin
+*.log
+
+# Claude / local agent state
+.claude/

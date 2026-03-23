@@ -1,0 +1,29 @@
+# PyTorch with CUDA — install separately first:
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu130
+
+# Diffusers + Transformers (Wan model support)
+diffusers>=0.32.0
+transformers>=4.46.0
+accelerate>=1.2.0
+sentencepiece
+peft>=0.15.0
+
+# Gemini API
+google-genai>=1.0.0
+
+# Pydantic for structured schemas
+pydantic>=2.0.0
+
+# Image/video processing
+Pillow>=10.0.0
+opencv-python-headless>=4.8.0
+numpy>=1.24.0
+torchvision
+
+# Config and environment
+python-dotenv>=1.0.0
+pyyaml>=6.0
+
+# Utilities
+tqdm
+safetensors
